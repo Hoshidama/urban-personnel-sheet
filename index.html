@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171719">
+  <meta name="description" content="都市TRPGのキャラクターを作成、保存、閲覧するためのキャラクターシート工房。">
+  <title>都市人物記録 — キャラクターシート工房</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="updates.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインメニュー">
+      <a class="brand" href="#create" aria-label="都市人物記録 ホーム">
+        <span class="brand-mark" aria-hidden="true">都</span>
+        <span class="brand-copy"><strong>都市人物記録</strong><small>PERSONNEL ARCHIVE</small></span>
+      </a>
+      <div class="sidebar-rule"><span>INDEX / 01</span><span class="rule-line"></span></div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="create"><span class="nav-icon">＋</span><span>人物を作成</span><span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="archive"><span class="nav-icon">▤</span><span>登録人物</span><span class="nav-count" id="archive-count">00</span></button>
+        <button class="nav-item" data-view="rules"><span class="nav-icon">≡</span><span>作成ルール</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>LOCAL ARCHIVE</span>
+        <span class="sidebar-version">v1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>THE CITY</span><i>/</i><span id="breadcrumb-current">PERSONNEL FORM</span></div>
+        <div class="topbar-right"><span class="edition-label">個人記録室 <b>26</b></span><span class="topbar-divider"></span><span class="live-label"><span class="status-dot"></span>保存先：この端末</span><span class="unsaved-indicator" id="unsaved-indicator" hidden>未保存</span></div>
+        <button class="mobile-menu" id="mobile-menu" aria-label="メニューを開く">☰</button>
+      </header>
+
+      <section class="view active" id="view-create" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div class="heading-copy">
+            <p class="eyebrow"><span>01</span> CHARACTER REGISTRATION</p>
+            <h1 id="page-title">人物を記録する<span class="heading-period">.</span></h1>
+            <p class="page-lead">都市で生きる人物の情報を入力してください。<br class="desktop-break">記録はこの端末に保存され、いつでも閲覧できます。</p>
+          </div>
+          <div class="heading-stamp" aria-hidden="true"><span>都市</span><small>PERSONNEL<br>RECORD</small><b>26</b></div>
+        </div>
+
+        <div class="workbench">
+          <form class="editor" id="character-form" novalidate>
+            <section class="form-section">
+              <div class="section-head"><span class="section-no">01</span><div><h2>身元</h2><p>この都市で授かった名前と、現在の所属。</p></div><span class="section-tag">IDENTITY</span></div>
+              <div class="field-grid">
+                <label class="field field-wide"><span class="field-label">名前 <b class="required">必須</b><span class="help-tip" tabindex="0" title="原作の主要人物名や既存作品のキャラクター名は避けてください。">?</span></span><input id="name" name="name" maxlength="40" autocomplete="off" placeholder="例：灰路 透" required></label>
+                <label class="field"><span class="field-label">職業</span><select id="occupation" name="occupation"></select></label>
+                <label class="field"><span class="field-label" id="rank-label">階級</span><select id="rank" name="rank"></select></label>
+                <label class="field field-wide"><span class="field-label" id="affiliation-label">所属・組織 <em>任意</em></span><input id="affiliation" name="affiliation" maxlength="50" placeholder="例：ツヴァイ協会 南部支部／未所属"></label>
+                <label class="field"><span class="field-label">出身地 <b class="required">必須</b></span><input id="birthplace" name="birthplace" maxlength="40" placeholder="例：9区 裏路地" required></label>
+                <label class="field"><span class="field-label">年齢 <b class="required">必須</b></span><div class="input-with-unit"><input id="age" name="age" type="number" min="0" inputmode="numeric" placeholder="例：24" required><span>歳</span></div></label>
+              </div>
+            </section>
+
+              <section class="form-section">
+              <div class="section-head"><span class="section-no">02</span><div><h2>ステータス</h2><p>成長や負傷に合わせて数値を変更できます。</p></div><span class="section-tag">STATUS</span></div>
+              <div class="status-input-grid">
+                <label class="field"><span class="field-label">レベル</span><input id="level" name="level" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+                <label class="field"><span class="field-label">体力 <i>HP</i></span><input id="hp" name="hp" type="number" min="0" step="1" inputmode="numeric" value="100"></label>
+                <label class="field"><span class="field-label">精神力 <i>SAN</i></span><input id="sanity" name="sanity" type="number" min="0" step="1" inputmode="numeric" value="100"></label>
+              </div>
+              <div class="allocation-head">
+                <div><span class="micro-label">TRAIT ALLOCATION</span><h3>仁・義・礼・智・信</h3></div>
+                <div class="allocation-tools"><button class="limit-button" data-open-settings type="button">上限を調整</button><div class="points-counter"><span>残り</span><strong id="points-remaining">100</strong><small> / 100 点</small></div></div>
+              </div>
+              <div class="point-meter" aria-label="割り振りポイント使用量"><span id="point-meter-fill"></span></div>
+              <p class="helper-text">5項目へ合計100点まで割り振れます。使い切らなくても登録できます。</p>
+              <div class="trait-grid" id="trait-grid"></div>
+              <div class="resource-grid">
+                <label class="field"><span class="field-label">財産 <span class="help-tip" tabindex="0" title="添付サンプルの初期値は30,000眼です。">?</span></span><div class="input-with-unit"><input id="wealth" name="wealth" type="number" min="0" step="1000" inputmode="numeric" value="30000"><span>眼</span></div></label>
+                <label class="field"><span class="field-label">勇気 <span class="help-tip" tabindex="0" title="添付サンプルの初期値は50です。">?</span></span><div class="input-with-unit"><input id="courage" name="courage" type="number" min="0" inputmode="numeric" value="50"><span>点</span></div></label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head"><span class="section-no">03</span><div><h2>スキル</h2><p>職業の基礎スキルをもとに、必要なスキルを追加。</p></div><span class="section-tag">SKILLS</span><span class="help-tip" id="skill-help" tabindex="0" title="初期スキルは職業のサンプル技から開始します。初期・追加スキルとも数値と効果を編集できます。">?</span></div>
+              <div class="dynamic-list" id="skill-list"></div>
+              <button class="add-row-button" id="add-skill" type="button">＋ スキルを追加</button>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head"><span class="section-no">04</span><div><h2>パッシブ</h2><p>キャラクターが持つ常時効果を記録。</p></div><span class="section-tag">PASSIVES</span></div>
+              <div class="dynamic-list" id="passive-list"></div>
+              <button class="add-row-button" id="add-passive" type="button">＋ パッシブを追加</button>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head"><span class="section-no">05</span><div><h2>メモ</h2><p>人物の背景や、演じるときに使いたい情報。</p></div><span class="section-tag">NOTES</span></div>
+              <label class="field"><span class="field-label">自由メモ <em>任意</em></span><textarea id="memo" name="memo" rows="5" maxlength="1200" placeholder="職業を選んだ理由、やりたい目標、人間関係など"></textarea></label>
+            </section>
+
+            <div class="form-actions">
+              <button class="button button-quiet" type="button" id="reset-form">入力をリセット</button>
+              <button class="button button-primary" type="submit"><span>人物記録を保存</span><b aria-hidden="true">↗</b></button>
+            </div>
+            <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+          </form>
+
+          <details class="preview-panel" id="preview-panel">
+            <summary><span class="preview-summary-title">シートのプレビュー</span><span class="preview-summary-note">クリックして全体を見る <b>＋</b></span></summary>
+            <div class="preview-body"><div class="sheet-preview" id="sheet-preview"></div><p class="preview-footnote">入力内容は保存前から反映されます</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="view" id="view-archive" aria-labelledby="archive-title" hidden>
+        <div class="page-heading archive-heading"><div class="heading-copy"><p class="eyebrow"><span>02</span> PERSONNEL INDEX</p><h1 id="archive-title">登録人物<span class="heading-period">.</span></h1><p class="page-lead">保存したキャラクターシートを一覧から開けます。</p></div><div class="archive-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="名前・職業で検索"></label></div></div>
+        <div class="archive-summary"><span><strong id="archive-total">0</strong> 件の記録</span></div>
+        <div class="archive-grid" id="archive-grid"></div>
+        <div class="empty-state" id="archive-empty" hidden><span class="empty-mark">記</span><h2>記録はまだありません</h2><p>人物を作成すると、ここにキャラクターシートが保存されます。</p><button class="button button-primary" data-go-create type="button">最初の人物を作成 <b>↗</b></button></div>
+      </section>
+
+      <section class="view" id="view-detail" aria-labelledby="detail-title" hidden>
+        <div class="detail-toolbar"><button class="back-button" data-view="archive" type="button">← 登録人物へ戻る</button><div class="detail-actions"><button class="button button-outline" id="detail-save-file" type="button">画像 / PDFで保存</button><button class="button button-outline" id="detail-delete" type="button">削除</button><button class="button button-primary" id="detail-edit" type="button">編集する <b>↗</b></button></div></div>
+        <div class="detail-sheet" id="detail-sheet"></div>
+      </section>
+
+      <section class="view" id="view-rules" aria-labelledby="rules-title" hidden>
+        <div class="page-heading"><div class="heading-copy"><p class="eyebrow"><span>03</span> CREATION GUIDELINES</p><h1 id="rules-title">作成ルール<span class="heading-period">.</span></h1><p class="page-lead">入力時に確認できるよう、いただいたルールの要点をまとめています。</p></div><div class="heading-stamp" aria-hidden="true"><span>規</span><small>RULES<br>GUIDE</small><b>01</b></div></div>
+        <div class="rules-layout">
+          <article class="rules-card"><span class="section-no">01</span><h2>名前と職業</h2><p>名前は自由に決められます。トラブルやシナリオへの影響を避けるため、アニメ・ゲーム・芸人などの既存名や、原作の主要人物名は使わないでください。</p><p>職業はフィクサー、五本指、翼などから選びます。階級と所属は人物の設定に合わせて記録してください。</p></article>
+          <article class="rules-card"><span class="section-no">02</span><h2>初期ステータス</h2><ul><li>レベル1、体力100、精神力100で作成され、後から変更できます。</li><li>仁・義・礼・智・信の合計ポイント上限は下の設定から調整できます。</li><li>表示上限より大きい数値はシート上で「—」と表示し、入力値は保持します。</li></ul><p class="rule-callout">添付の9級フィクサーのサンプル値から財産30,000眼・勇気50を初期表示します。職位別の資料は未提供のため編集できます。</p></article>
+          <article class="rules-card"><span class="section-no">03</span><h2>スキルとパッシブ</h2><p>職業由来の初期スキルに加え、スキルとパッシブを複数追加できます。初期・追加スキルの数値と効果は編集できます。</p><p>数値が100を超えても入力でき、設定した表示上限を超えた値はシートで「—」と表示されます。</p></article>
+          <article class="rules-card"><span class="section-no">04</span><h2>メモと保存</h2><p>出身地と年齢を必ず記録します。職業に就いた理由、目標、人物関係などは自由メモに残せます。</p><p>記録はこのブラウザーのローカル領域へ保存します。人物シートはPNG画像またはPDFとしてファイル保存できます。</p></article>
+          <article class="rules-card rules-lore"><span class="section-no">05</span><h2>表示・割り振り設定</h2><p>数値の表示上限と、仁義礼智信の合計ポイント上限を調整できます。キャラクターの作成中も上限を変更できます。</p><button class="button button-primary" data-open-settings type="button">上限を調整</button></article>
+          <article class="rules-card rules-lore"><span class="section-no">INFO</span><h2>世界設定について</h2><p>このシートは、ユーザー提供の都市TRPG作成ルールをもとにしたファン制作ツールです。</p><a href="https://limbuscompany.com/" target="_blank" rel="noreferrer">Limbus Company 公式サイト ↗</a></article>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>THE CITY / PERSONNEL ARCHIVE</span><span>記録は端末内に保存されます <i>·</i> v1.0</span></footer>
+    </main>
+  </div>
+  <dialog class="save-format-dialog" id="save-format-dialog" aria-labelledby="save-format-title">
+    <form method="dialog" class="save-dialog-form">
+      <div class="dialog-eyebrow">FILE EXPORT / PERSONNEL SHEET</div>
+      <h2 id="save-format-title">シートを保存</h2>
+      <p>保存するファイル形式を選んでください。</p>
+      <label class="field"><span class="field-label">ファイル形式</span><select id="save-format"><option value="png">画像（PNG）</option><option value="pdf">PDF</option></select></label>
+      <div class="dialog-actions"><button class="button button-quiet" value="cancel">キャンセル</button><button class="button button-primary" id="save-sheet-confirm" type="button">ファイルを保存 <b>↗</b></button></div>
+    </form>
+  </dialog>
+  <dialog class="save-format-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="save-dialog-form">
+      <div class="dialog-eyebrow">SHEET SETTINGS</div>
+      <h2 id="settings-title">表示上限を調整</h2>
+      <p>入力値はそのまま保存し、シートに表示する数値だけを調整します。</p>
+      <label class="field"><span class="field-label">数値の表示上限</span><input id="display-limit" type="number" min="0" step="1" inputmode="numeric"><small>この値を超える数値は「—」と表示します。</small></label>
+      <label class="field settings-field"><span class="field-label">仁義礼智信の合計上限</span><input id="trait-budget" type="number" min="0" step="1" inputmode="numeric"><small>5項目に割り振れるポイントの合計です。</small></label>
+      <div class="dialog-actions"><button class="button button-quiet" value="cancel">キャンセル</button><button class="button button-primary" id="save-settings" type="button">設定を保存</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

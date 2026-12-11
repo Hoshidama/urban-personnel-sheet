@@ -1,0 +1,70 @@
+.status-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;padding:12px;border:1px solid var(--line);background:#f7f6f2}
+.status-input-grid .fixed-stat{min-height:66px;border:0;background:transparent;padding:2px 8px}
+.status-input-grid .field input,.skill-numeric-grid .field input,.rules-card .field input{height:38px}
+.help-tip{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid #c9c5bb;border-radius:50%;color:#817d74;font:9px var(--mono);font-style:normal;cursor:help;vertical-align:middle}
+.field-label .help-tip{margin-left:1px}
+.skill-help{margin-left:auto}
+.dynamic-list{display:grid;gap:10px}
+.skill-editor-card,.passive-editor-card{padding:13px;border:1px solid #e2dfd7;background:#faf9f5}
+.dynamic-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.dynamic-card-head>span{display:flex;align-items:center;gap:9px}
+.dynamic-card-head b{color:#a33b34;font:8px var(--mono);letter-spacing:.08em}
+.dynamic-card-head em{color:#89867e;font-size:9px;font-style:normal}
+.fixed-tag{padding:3px 6px;background:#edeae3;color:#79766e;font-size:8px}
+.remove-row-button{border:0;background:transparent;color:#938e85;font-size:9px;cursor:pointer}
+.remove-row-button:hover{color:var(--red)}
+.skill-edit-grid,.effect-grid,.skill-numeric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skill-edit-grid .field{min-width:0}
+.skill-numeric-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.skill-numeric-grid .field-label{font-size:9px}
+.effect-grid{margin-top:10px}
+.effect-grid textarea,.hit-effect-grid textarea,.passive-effect-field textarea{min-height:61px;font-size:10px}
+.hit-effect-grid{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1.35fr);gap:10px;margin-top:10px}
+.passive-editor-card>.field+.field{margin-top:10px}
+.list-empty{margin:0 0 10px;padding:10px;color:#98948b;font-size:9px}
+.add-row-button{width:100%;min-height:36px;margin-top:9px;border:1px dashed #cfcac0;background:transparent;color:#77736c;font-size:10px;cursor:pointer}
+.add-row-button:hover{border-color:#a55b52;background:#faf4f1;color:var(--red)}
+.points-counter small{font-variant-numeric:tabular-nums}
+.allocation-tools{display:flex;align-items:flex-end;gap:12px}
+.limit-button{padding:4px 7px;border:1px solid #d8d4ca;background:transparent;color:#77736c;font-size:8px;cursor:pointer}
+.limit-button:hover{border-color:#a55b52;color:var(--red)}
+.preview-panel{padding:0;overflow:hidden}
+.preview-panel>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 15px;list-style:none;cursor:pointer}
+.preview-panel>summary::-webkit-details-marker{display:none}
+.preview-summary-title{font-size:10px;font-weight:600}
+.preview-summary-note{color:#88847b;font-size:8px}
+.preview-summary-note b{margin-left:5px;color:var(--red);font-size:12px}
+.preview-panel[open]>summary{border-bottom:1px solid #dcd8cf}
+.preview-body{padding:14px}
+.mini-sheet-preview{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:7px 8px;background:#f4f2ed;color:#8b877e;font-size:8px}
+.mini-sheet-preview>span:first-child{color:#b3332d;font:7px var(--mono);letter-spacing:.06em}
+.mini-sheet-preview strong{overflow:hidden;color:#4a4843;font-size:9px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.mini-sheet-preview>span:last-child{margin-left:auto;white-space:nowrap}
+.sheet-skill-list,.sheet-passive-list{display:grid;gap:7px}
+.sheet-skill{padding:10px 12px}
+.sheet-skill-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sheet-skill-title strong{font-size:10px}
+.sheet-skill-title>span{color:var(--red);font-size:8px}
+.sheet-skill-values{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;color:#77746c;font-size:8px}
+.sheet-skill>p{margin:6px 0 0;color:#77746c;font-size:8px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet-skill>p b{color:#4f4d47}
+.sheet-passive{padding:9px 11px;background:#f5f4ef;border-left:2px solid #66826f}
+.sheet-passive strong{display:block;font-size:9px}
+.sheet-passive p{margin:3px 0 0;color:#77746c;font-size:8px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet-passive-empty{border:1px dashed #dedbd3;background:transparent;color:#969188;font-size:8px}
+.overflow-marker{cursor:help}
+.sheet-section-title .help-tip{font-size:8px}
+.unsaved-indicator{padding:3px 6px;border:1px solid #d8b3aa;background:#f8ece8;color:#a13d34;font-size:8px}
+.save-format-dialog{width:min(390px,calc(100vw - 28px));padding:0;border:1px solid #d4d0c7;background:var(--white);color:var(--ink);box-shadow:0 25px 80px #0003}
+.save-format-dialog::backdrop{background:#19191b88;backdrop-filter:blur(2px)}
+.save-dialog-form{padding:25px}
+.dialog-eyebrow{margin-bottom:8px;color:#9b978e;font:8px var(--mono);letter-spacing:.1em}
+.save-dialog-form h2{margin:0;font-size:20px}
+.save-dialog-form>p{margin:6px 0 17px;color:#858178;font-size:10px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.settings-field{margin-top:14px}
+.settings-dialog .settings-field{margin-top:14px}
+.settings-dialog .save-dialog-form .field input{height:38px;padding:0 10px;border:1px solid #ddd9d0;background:#fffefa;color:var(--ink)}
+.rules-lore>.button{margin-top:16px}
+@media(max-width:820px){.status-input-grid{gap:7px;padding:9px}.status-input-grid .fixed-stat{padding-inline:4px}.preview-panel{grid-row:1}.preview-panel[open]{position:static}}
+@media(max-width:560px){.status-input-grid{grid-template-columns:1fr 1fr}.status-input-grid .fixed-stat{grid-column:1/-1;min-height:53px;border-top:1px solid var(--line);padding:9px 3px 0}.skill-editor-card,.passive-editor-card{padding:10px}.skill-edit-grid,.effect-grid,.hit-effect-grid{grid-template-columns:1fr}.skill-numeric-grid{gap:7px}.skill-numeric-grid .field-label{font-size:8px}.preview-panel>summary{min-height:49px}.preview-body{padding:10px}.dialog-actions{justify-content:space-between}.save-dialog-form{padding:20px}.allocation-tools{gap:6px;flex-direction:column;align-items:flex-end}.limit-button{order:2}}
